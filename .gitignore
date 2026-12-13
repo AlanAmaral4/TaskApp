@@ -1,0 +1,27 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+.externalNativeBuild
+.cxx
+/captures
+
+# IDE
+.idea/
+*.iml
+
+# Local machine settings
+local.properties
+
+# macOS
+.DS_Store
+
+# Packages
+*.apk
+*.aab
+*.zip
+
+# Support files (not part of the delivery)
+CLAUDE.md
+contexto.md
+Trabalho_Final.pdf

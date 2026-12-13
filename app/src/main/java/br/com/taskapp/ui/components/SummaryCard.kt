@@ -46,8 +46,8 @@ fun SummaryCard(
 private fun SummaryCardPreview() {
     TaskAppTheme {
         SummaryCard(
-            doneCount = sampleTasks.count{ it.isDone },
-            totalCount = sampleTasks.count(),
+            doneCount = sampleTasks.count { it.isDone },
+            totalCount = sampleTasks.size,
         )
     }
 }

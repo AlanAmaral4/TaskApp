@@ -21,10 +21,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.taskapp.ui.theme.TaskAppTheme
 
+data class TaskFormScreenUiState(
+    val title: String = "",
+    val category: String = "",
+)
+
 @Composable
 fun TaskFormScreen(
-    title: String,
-    category: String,
+    uiState: TaskFormScreenUiState,
     modifier: Modifier = Modifier,
     onTitleChange: (String) -> Unit,
     onCategoryChange: (String) -> Unit,
@@ -43,7 +47,7 @@ fun TaskFormScreen(
             fontWeight = FontWeight.Bold,
         )
         OutlinedTextField(
-            value = title,
+            value = uiState.title,
             onValueChange = onTitleChange,
             label = { Text(text = "Título") },
             modifier = Modifier.fillMaxWidth(),
@@ -54,7 +58,7 @@ fun TaskFormScreen(
             ),
         )
         OutlinedTextField(
-            value = category,
+            value = uiState.category,
             onValueChange = onCategoryChange,
             label = { Text(text = "Categoria (ex.: Estudos, Casa)") },
             modifier = Modifier.fillMaxWidth(),
@@ -78,8 +82,10 @@ fun TaskFormScreen(
 private fun TaskFormScreenPreview() {
     TaskAppTheme {
         TaskFormScreen(
-            title = "Teste",
-            category = "Teste",
+            uiState = TaskFormScreenUiState(
+                title = "Compras",
+                category = "Casa"
+            ),
             onTitleChange = {},
             onCategoryChange = {},
             onSaveClick = {},

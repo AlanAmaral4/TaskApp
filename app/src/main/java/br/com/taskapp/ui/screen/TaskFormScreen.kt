@@ -13,6 +13,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -20,11 +22,33 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.taskapp.ui.theme.TaskAppTheme
+import br.com.taskapp.ui.viewmodel.TaskFormViewModel
 
 data class TaskFormScreenUiState(
     val title: String = "",
     val category: String = "",
 )
+
+@Composable
+fun TaskFormScreen(
+    viewModel: TaskFormViewModel,
+    modifier: Modifier = Modifier,
+    onNavigateBack: () -> Unit,
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    TaskFormScreen(
+        uiState = uiState,
+        modifier = modifier,
+        onTitleChange = { viewModel.updateTitle(newTitle = it) },
+        onCategoryChange = { viewModel.updateCategory(newCategory = it) },
+        onSaveClick = {
+            if (viewModel.save()) {
+                onNavigateBack()
+            }
+        }
+    )
+}
 
 @Composable
 fun TaskFormScreen(

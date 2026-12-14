@@ -1,5 +1,6 @@
 package br.com.taskapp.ui.screen
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -95,6 +96,7 @@ fun TaskFormScreen(
         Button(
             onClick = onSaveClick,
             modifier = Modifier.fillMaxWidth(),
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onSurface),
         ) {
             Text(text = "Salvar tarefa")
         }

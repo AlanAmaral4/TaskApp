@@ -1,5 +1,6 @@
 package br.com.taskapp.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,6 +27,7 @@ fun SummaryCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer
         ),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onSurface),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(

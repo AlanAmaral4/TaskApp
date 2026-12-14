@@ -1,5 +1,6 @@
 package br.com.taskapp.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +32,8 @@ fun TaskItemCard(
     onDeleteClick: () -> Unit
 ) {
     Card(
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onSurface),
     ) {
         Row(
             modifier = Modifier.padding(12.dp),

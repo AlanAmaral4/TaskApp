@@ -10,6 +10,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -20,12 +22,29 @@ import br.com.taskapp.ui.components.FilterTextField
 import br.com.taskapp.ui.components.SummaryCard
 import br.com.taskapp.ui.components.TaskItemCard
 import br.com.taskapp.ui.theme.TaskAppTheme
+import br.com.taskapp.ui.viewmodel.TaskViewModel
 
 data class TaskScreenUiState(
     val tasks: List<Task> = emptyList(),
     val filterText: String = "",
     val doneCount: Int = 0,
 )
+
+@Composable
+fun TaskScreen(
+    viewModel: TaskViewModel,
+    modifier: Modifier = Modifier
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    TaskScreen(
+        uiState = uiState,
+        modifier = modifier,
+        onFilterChange = { viewModel.updateFilter(text = it) },
+        onToggleDone = { viewModel.toggleDone(task = it) },
+        onDeleteClick = { viewModel.removeTask(task = it) }
+    )
+}
 
 @Composable
 fun TaskScreen(

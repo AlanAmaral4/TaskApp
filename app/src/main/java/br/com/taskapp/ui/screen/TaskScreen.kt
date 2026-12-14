@@ -21,10 +21,15 @@ import br.com.taskapp.ui.components.SummaryCard
 import br.com.taskapp.ui.components.TaskItemCard
 import br.com.taskapp.ui.theme.TaskAppTheme
 
+data class TaskScreenUiState(
+    val tasks: List<Task> = emptyList(),
+    val filterText: String = "",
+    val doneCount: Int = 0,
+)
+
 @Composable
 fun TaskScreen(
-    tasks: List<Task>,
-    filterText: String,
+    uiState: TaskScreenUiState,
     modifier: Modifier = Modifier,
     onFilterChange: (String) -> Unit,
     onToggleDone: (Task) -> Unit,
@@ -37,12 +42,12 @@ fun TaskScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SummaryCard(
-            doneCount = tasks.count { it.isDone },
-            totalCount = tasks.size,
+            doneCount = uiState.doneCount,
+            totalCount = uiState.tasks.size,
             modifier = Modifier.padding(top = 16.dp),
         )
         FilterTextField(
-            filterText = filterText,
+            filterText = uiState.filterText,
             onFilterChange = onFilterChange
         )
         Text(
@@ -55,7 +60,7 @@ fun TaskScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(bottom = 80.dp)
         ) {
-            items(tasks) { task ->
+            items(uiState.tasks) { task ->
                 TaskItemCard(
                     task = task,
                     onToggleDone = { onToggleDone(task) },
@@ -71,8 +76,10 @@ fun TaskScreen(
 private fun TaskScreenPreview() {
     TaskAppTheme {
         TaskScreen(
-            tasks = sampleTasks,
-            filterText = "",
+            uiState = TaskScreenUiState(
+                tasks = sampleTasks,
+                doneCount = sampleTasks.count { it.isDone }
+            ),
             onFilterChange = {},
             onToggleDone = {},
             onDeleteClick = {},

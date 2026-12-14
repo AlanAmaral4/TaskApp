@@ -12,32 +12,54 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    // Green: checkbox and buttons
+    primary = Green,
+    onPrimary = Ink,
+    // Butter yellow: the FAB and the summary card
+    primaryContainer = Butter,
+    onPrimaryContainer = Ink,
+    secondary = Green,
+    secondaryContainer = GreenContainerDark,
+    tertiary = Sky,
+    background = InkBackgroundDark,
+    onBackground = PaperDark,
+    surface = InkBackgroundDark,
+    onSurface = PaperDark,
+    surfaceVariant = SurfaceVariantDark,
+    onSurfaceVariant = MutedDark,
+    // Dark borders on text fields, matching the card borders
+    outline = PaperDark,
+    // Default container color of Card (used by TaskItemCard)
+    surfaceContainerHighest = CardDark,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    // Green: checkbox and buttons
+    primary = Green,
+    onPrimary = Ink,
+    // Butter yellow: the FAB and the summary card
+    primaryContainer = Butter,
+    onPrimaryContainer = Ink,
+    secondary = GreenInkLight,
+    secondaryContainer = GreenContainerLight,
+    tertiary = Sky,
+    background = PaperLight,
+    onBackground = Ink,
+    surface = PaperLight,
+    onSurface = Ink,
+    surfaceVariant = SurfaceVariantLight,
+    onSurfaceVariant = MutedLight,
+    // Dark borders on text fields, matching the card borders
+    outline = Ink,
+    // Default container color of Card (used by TaskItemCard)
+    surfaceContainerHighest = CardLight,
 )
 
 @Composable
 fun TaskAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Dynamic color (Android 12+) would replace the paper and ink palette with wallpaper colors
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
